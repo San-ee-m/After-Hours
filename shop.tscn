@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dwspbrpxnbu1y"]
+
+[ext_resource type="Script" uid="uid://dad7p4w4mkqfy" path="res://shop.gd" id="1_viryw"]
+[ext_resource type="Texture2D" uid="uid://dgy32mn5ovq3o" path="res://assests/images/Shopkeeper.png" id="2_e7rdd"]
+
+[node name="Shop" type="Control" unique_id=2126822967]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_viryw")
+
+[node name="shopkeeper" type="Sprite2D" parent="." unique_id=938760782]
+visible = false
+position = Vector2(1096, 456)
+texture = ExtResource("2_e7rdd")

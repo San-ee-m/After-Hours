@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://s7m1pwhsorji"]
+
+[ext_resource type="Script" uid="uid://bxso6axw5j0k3" path="res://mess.gd" id="1_3xumo"]
+[ext_resource type="Texture2D" uid="uid://btid6v8ho5yje" path="res://assests/images/abstract-black-scribble-tangled-chaos-lines-curves.png" id="2_3xumo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2nkl5"]
+radius = 39.012817
+
+[node name="mess" type="Area2D" unique_id=157774569 groups=["mess"]]
+script = ExtResource("1_3xumo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1214789595]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(0.49999976, -1.5)
+scale = Vector2(0.036, 0.038)
+texture = ExtResource("2_3xumo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1527562477]
+shape = SubResource("CircleShape2D_2nkl5")

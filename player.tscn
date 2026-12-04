@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://ffbmgssqbgwm"]
+
+[ext_resource type="Script" uid="uid://c80uc5d563dhh" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://bxfp3yecrg25k" path="res://assests/images/janitor.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://ntpmq88lbt8b" path="res://assests/images/weapon 1 mop.png" id="3_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://bfqynuro7echi" path="res://assests/audio/broom.mp3" id="4_hqtel"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw050"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_td64n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw050")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxqw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+size = Vector2(99, 245)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+radius = 64.7611
+
+[node name="Player" type="CharacterBody2D" unique_id=1179621782]
+script = ExtResource("1_onrkg")
+
+[node name="Janitor" type="AnimatedSprite2D" parent="." unique_id=641754596]
+scale = Vector2(1.9062499, 1.8867188)
+sprite_frames = SubResource("SpriteFrames_td64n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1502702176]
+position = Vector2(-9.5, -0.5)
+shape = SubResource("RectangleShape2D_i3pqv")
+
+[node name="VaccumPivot" type="Node2D" parent="." unique_id=253248881]
+position = Vector2(24, 25)
+
+[node name="VaccumZone" type="Area2D" parent="VaccumPivot" unique_id=922820214]
+position = Vector2(37, -25)
+
+[node name="Sprite2D" type="Sprite2D" parent="VaccumPivot/VaccumZone" unique_id=906518274]
+position = Vector2(-24, 42)
+scale = Vector2(3, 5.375)
+texture = ExtResource("3_i3pqv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VaccumPivot/VaccumZone" unique_id=385395394]
+position = Vector2(-17, 74)
+shape = SubResource("CircleShape2D_onrkg")
+
+[node name="CleaningSound" type="AudioStreamPlayer2D" parent="." unique_id=267498166]
+stream = ExtResource("4_hqtel")
+
+[connection signal="area_entered" from="VaccumPivot/VaccumZone" to="." method="_on_vaccum_zone_area_entered"]
